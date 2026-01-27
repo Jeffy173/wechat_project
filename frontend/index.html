@@ -7,20 +7,42 @@
     <title>首頁</title>
 </head>
 <body>
+    <script src="functions.js"></script>
     <div class="body_box">
         <div class="content_box">
-            <div class="suibian">校戶通</div>
+            <div class="logo_box">
+                <img src="test.svg" class="logo">
+                <div class="logo_text">校戶通</div>
+            </div>
             <div class="date_box">
-                <div class="date" id="date">
-                    
+                <div class="date">
+                    <div class="date_number_box" id="date_y1"></div>
+                    <div class="date_number_split_1"></div>
+                    <div class="date_number_box" id="date_y2"></div>
+                    <div class="date_number_split_1"></div>
+                    <div class="date_number_box" id="date_y3"></div>
+                    <div class="date_number_split_1"></div>
+                    <div class="date_number_box" id="date_y4"></div>
+                    <div class="date_number_split_2"></div>
+                    <div class="date_number_box" id="date_m1"></div>
+                    <div class="date_number_split_1"></div>
+                    <div class="date_number_box" id="date_m2"></div>
+                    <div class="date_number_split_2"></div>
+                    <div class="date_number_box" id="date_d1"></div>
+                    <div class="date_number_split_1"></div>
+                    <div class="date_number_box" id="date_d2"></div>
                 </div>
+                <div class="date_day" id="date_day"></div>
+                <script src="date.js" defer></script>
+            </div>
+            <div class="time_box">
+                <img src="test.svg" class="time_icon">
+                <div class="time_text"></div>
             </div>
         </div>
-        <div class="button_box" id="button_box">
-            
+        <div class="main_buttons_box" id="main_buttons_box">
+            <script src="main_buttons.js" data-file="index" defer></script>
         </div>
     </div>
-    <script src="main_buttons.js" defer></script>
-    <script src="date.js" defer></script>
 </body>
 </html>

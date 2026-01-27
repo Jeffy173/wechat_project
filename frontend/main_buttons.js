@@ -1,101 +1,66 @@
-const button_box=document.getElementById("button_box");
-button_box.innerHTML=`
-<div class="button_box_main_buttons_box" id="button_box_main_buttons_box">
-    <div class="box2_1" id="index">
-        <img src="index.svg" class="main_button_svg" id="index_svg">
-        <div class="box2_text">首頁</div>
-    </div>
-    <div class="box2_line"></div>
-    <div class="box2_1" id="forum">
-        <img src="test.svg" class="main_button_svg" id="forum_svg">
-        <div class="box2_text">論壇</div>
-    </div>
-    <div class="box2_line"></div>
-    <div class="box2_1" id="mass_organisation">
-        <img src="test.svg" class="main_button_svg" id="mass_organisation_svg">
-        <div class="box2_text">社團</div>
-    </div>
-    <div class="box2_line"></div>
-    <div class="box2_1" id="notify">
-        <img src="test.svg" class="main_button_svg" id="notify_svg">
-        <div class="box2_text">通知</div>
-    </div>
-    <div class="box2_line"></div>
-    <div class="box2_1" id="special_column">
-        <img src="test.svg" class="main_button_svg" id="special_column_svg">
-        <div class="box2_text">專欄</div>
-    </div>
-    <div class="box2_line"></div>
-    <div class="box2_1" id="mine">
-        <img src="mine.svg" class="main_button_svg" id="mine_svg">
-        <div class="box2_text">我的</div>
-    </div>
-</div>
-`;
+formated=functions.formated;
 
-const button_box_main_buttons_box=document.getElementById("button_box_main_buttons_box");
-const hide_button=document.getElementById("hide_button");
-const main_button_names=[
-    "index",
-    "forum",
-    "mass_organisation",
-    "notify",
-    "special_column",
-    "mine",
+const main_buttons_box=document.getElementById("main_buttons_box");
+const file=document.currentScript.dataset.file;
+
+const big_box=document.createElement("div");
+big_box.classList.add("main_buttons_big_box");
+main_buttons_box.appendChild(big_box);
+
+const main_buttons=[
+	{
+		name:"index",
+		chinese_name:"首頁",
+		split:true,
+	},
+	{
+		name:"forum",
+		chinese_name:"論壇",
+		split:true,
+	},
+	{
+		name:"mass_organisation",
+		chinese_name:"社團",
+		split:true,
+	},
+	{
+		name:"notify",
+		chinese_name:"通知",
+		split:true,
+	},
+	{
+		name:"special_column",
+		chinese_name:"專欄",
+		split:true,
+	},
+	{
+		name:"mine",
+		chinese_name:"我的",
+		split:false,
+	},
 ];
-const main_buttons=[];
 
-function get_last_url(){
-    const urls=window.location.pathname.split("/");
-    let url=urls.pop();
-    if(url.length==0) url=urls.pop();
-    return url;
-}
+for(let i=0;i<main_buttons.length;i++){
+    const button=document.createElement("div");
+    button.classList.add("main_buttons_small_box");
+    if (main_buttons[i].name===file) button.classList.add("main_buttons_now_page");
 
-function formated(template, ...args) {
-    if (args.length === 0) return template;
-    
-    if (args.length === 1 && typeof args[0] === 'object' && !Array.isArray(args[0])) {
-        const params = args[0];
-        return template.replace(/\{(\w+)\}/g, (match, key) => {
-            const value = params[key];
-            return value !== undefined ? value : match;
-        });
-    }
-    
-    if (template.includes('{}')) {
-        let index = 0;
-        return template.replace(/{}/g, () => {
-            return args[index++] !== undefined ? args[index-1] : '{}';
-        });
-    }
-    
-    return template.replace(/\{(\d+)\}/g, (match, num) => {
-        const index = parseInt(num, 10);
-        return args[index] !== undefined ? args[index] : match;
-    });
-}
+    const icon=document.createElement("img");
+    icon.src=formated("{}.svg",main_buttons[i].name);
+    icon.classList.add("main_buttons_icon");
+    button.appendChild(icon);
 
-function main_buttons_init(){
-    for(let i=0;i<main_button_names.length;i++){
-        main_buttons.push(document.getElementById(main_button_names[i]));
-        main_buttons[i].addEventListener("click",()=>{
-            window.location.href=main_button_names[i]+".html";
-        })
-    }
+    const text=document.createElement("div");
+    text.textContent=main_buttons[i].chinese_name;
+    text.classList.add("main_buttons_text");
+    button.appendChild(text);
 
-    const last_url=get_last_url();
-    const button=document.getElementById(last_url.split(".")[0]);
-    button.classList.add("now_page");
-}
+    button.addEventListener("click",()=>{window.location.href=formated("{}.html",main_buttons[i].name);})
+    big_box.appendChild(button);
 
-function main_button_svgs_init(){
-    for(let i=0;i<main_button_names.length;i++){
-        const svg=document.getElementById(main_button_names[i]+"_svg");
-        svg.style.width=formated("{}px",svg.offsetHeight);
+    if(main_buttons[i].split){
+        const split=document.createElement("div");
+        split.classList.add("main_buttons_split");
+        big_box.appendChild(split);
     }
 }
-
-main_buttons_init();
-main_button_svgs_init();
-

@@ -1,11 +1,16 @@
-html,body,.body_box{
-    min-width:100vw;
-    min-height:100vh;
+/* all */
+*{
+    line-height:1;
     margin:0px;
 }
 
+html,body,.body_box{
+    min-width:100vw;
+    min-height:100vh;
+}
+
 .body_box{
-    min-height:190vh;
+    height:auto;
     height:max-content;
     background-color:#fefae0;
     display:flex;
@@ -16,77 +21,102 @@ html,body,.body_box{
 .content_box{
     min-width:100vw;
     min-height:100vh;
+    height:auto;
 }
 
-.suibian{
-    min-height:10vh;
-    min-width:100%;
-    font-size:3rem;
+
+
+/* index */
+
+/* logo */
+.logo_box{
+    height:6vh; /* totle 15*/
+    width:100vw;
     color:#023f23;
     background-color:#798645;
     text-align:center;
     display:flex;
-    justify-content:center;
-    align-items:center;
+    flex-direction:row;
+    justify-content:flex-start;
+    align-items:flex-end;
+    padding:6vh 0px 3vh 0px;
 }
 
+.logo{
+    width:6vh;
+    height:6vh;
+}
+
+.logo_text{
+    height:3vh;
+    width:9vh;
+    font-size:3vh;
+}
+
+
+/* date */
 .date_box{
-    min-height:30vh;
-    min-width:100%;
+    height:15vh;
+    width:90vw;
+    padding:2.5vh 5vw;
+    /* border-radius:30px; */
     display:flex;
-    justify-content:center;
+    flex-direction:column;
+    justify-content:flex-start;
     align-items:center;
     background-color:#d0cba9;
 }
 
 .date{
-    width:95vw;
-    height:25vh;
+    width:81vw;
+    height:7.5vh;
+    padding:2vh 4.5vw 0vh 4.5vw;
     background-color:#fffef6;
-    /* border-radius:; */
-    text-align:center;
     display:flex;
-    flex-direction:column;
-    justify-content:center;
+    flex-direction:row;
+    justify-content:flex-start;
     align-items:center;
 }
 
-.date_small{
-    width:100%;
-    max-height:50%;
-    display:flex;
-    flex:1;
-    justify-content:center;
-    align-items:center;
+.date_number_split_1{
+    width:1vw;
+    height:7.5vh;
 }
 
-.date_small_box{
-    width:10%;
-    height:70%;
+.date_number_split_2{
+    width:2vw;
+    height:7.5vh;
+}
+
+.date_number_box{
+    width:7vw;
+    height:5.5vh;
+    padding:1vh 1vw;
     text-align:center;
     display:flex;
     justify-content:center;
     align-items:center;
-    font-size:4rem;
+    font-size:min(7vw,5.5vh);
     background-color:#d0cba9;
     color:white;
-    margin:1%;
-    /* border-radius:; */
 }
 
 .date_day{
-    width:80%;
-    height:30%;
+    width:calc(3.5vh * 3);
+    height:3.5vh;
+    padding:1vh calc((90vw - 3.5vh * 3) / 2);
+    background-color:#fffef6;
     text-align:center;
     display:flex;
     justify-content:center;
     align-items:center;
-    font-size:3rem;
+    font-size:3.5vh;
     color:#99b080;
-    margin:1%;
 }
 
-.button_box{
+
+/* button */
+.main_buttons_box{
     position:fixed;
     bottom:0;
     left:0;
@@ -95,61 +125,9 @@ html,body,.body_box{
     z-index:1000;
 }
 
-.hide_button{
-    position:absolute;
-    /* top:-20%; */
-    left:0;
-    /* width:20%; */
-    /* height:20%; */
-    text-align:center;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background-color:white;
-    /* border-top-left-radius:10%; */
-    /* border-top-right-radius:10%;  */
-}
-
-.button_box_index_box{
+.main_buttons_big_box{
     width:100vw;
-    height:calc(10vh - 1px);
-    background-color:#99b080;
-    display:flex;
-    flex-direction:row;
-    justify-content:center;
-    border-top:1px solid black;
-}
-
-.button_box_index{
-    width:min-content;
-    height:100%;
-    color:#e9f7ef;
-    text-align:center;
-    display:flex;
-    flex-direction:row;
-    justify-content:center;
-    align-items:center;
-}
-
-.index_svg{
-    width:calc(10vh - 1px);
-    height:100%;
-}
-
-.index_text{
-    width:max-content;
-    height:100%;
-    font-size:3rem;
-    text-align:center;
-    display:flex;
-    flex-direction:row;
-    justify-content:center;
-    align-items:center;
-}
-
-.button_box_main_buttons_box{
-    width:100vw;
-    height:calc(10vh - 1px * 2);
+    height:calc(10vh - 2px);
     background-color:#99b080;
     display:flex;
     flex-direction:row;
@@ -157,10 +135,9 @@ html,body,.body_box{
     border-bottom:1px solid black;
 }
 
-.box2_1{
-    width:calc((100% - 4 * 1px) / 5);
-    height:100%;
-    /* color:#e9f7ef; */
+.main_buttons_small_box{
+    width:calc((100vw - 5px) / 6);
+    height:calc(10vh - 2px);
     color:#023f23;
     text-align:center;
     display:flex;
@@ -169,29 +146,23 @@ html,body,.body_box{
     align-items:center;
 }
 
-.box2_line{
-    height:100%;
+.main_buttons_split{
+    height:calc(10vh - 2px);
     width:1px;
     background-color:black;
 }
 
-.main_button_svg{
-    width:100%;
-    height:70%;
+.main_buttons_icon{
+    width:min(calc((100vw - 5px) / 6),calc((10vh - 2px) * 0.7));
+    height:min(calc((100vw - 5px) / 6),calc((10vh - 2px) * 0.7));
 }
 
-.box2_text{
-    position:relative;
-    top:-10%;
-    width:100%;
-    height:30%;
-    font-size:1.5rem;
+.main_buttons_text{
+    width:calc((100vw - 5px) / 6);
+    height:min(calc((10vh - 2px) * 0.3),calc((100vw - 5px) / 12));
+    font-size:min(calc((10vh - 2px) * 0.3),calc((100vw - 5px) / 12));
 }
 
-.now_page{
+.main_buttons_now_page{
     background-color:#699c69;
-}
-
-.button_box_hide{
-    height:0px;
 }
