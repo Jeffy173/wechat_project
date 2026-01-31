@@ -11,7 +11,7 @@
     <div class="body_box">
         <div class="content_box">
             <div class="logo_box">
-                <img src="test.svg" class="logo">
+                <img src="logo.svg" class="logo">
                 <div class="logo_text">校戶通</div>
             </div>
             <div class="date_box">
@@ -36,8 +36,26 @@
                 <script src="date.js" defer></script>
             </div>
             <div class="time_box">
-                <img src="test.svg" class="time_icon">
-                <div class="time_text"></div>
+                <img src="time.svg" class="time_icon">
+                <div class="time_text" id="time_text">時間獲取中</div>
+                <script src="time.js" defer></script>
+            </div>
+            <div class="weather_box">
+                <div class="weather_daynight_box" id="weather_daynight_box"></div>
+                <div class="weather_top">
+                    <div class="weather_icon_box" id="weather_icon_box"></div>
+                    <div class="weather_top_right">
+                        <div class="weather_temperature_box">
+                            <img src="temperature.svg" class="weather_temperature_icon">
+                            <div class="weather_temperature_text" id="weather_temperature_text">溫度獲取中</div>
+                        </div>
+                        <div class="weather_wind_text" id="weather_wind_text">風向獲取中</div>
+                    </div>
+                </div>
+                <div class="weather_bottom">
+                    今天天氣預測:
+                </div>
+                <script src="weather.js" defer></script>
             </div>
         </div>
         <div class="main_buttons_box" id="main_buttons_box">

@@ -21,7 +21,3 @@ function formated(template, ...args) {
         return args[index] !== undefined ? args[index] : match;
     });
 }
-
-window.functions={
-    formated,
-};

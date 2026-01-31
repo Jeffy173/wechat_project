@@ -1,0 +1,61 @@
+/* name */
+.mine_name_box{
+    position:relative;
+    height:10vh;
+    width:54vw;
+    color:#023f23;
+    background-color:#798645;
+    padding:15vh 0 0 46vw;
+    margin-bottom:9vh;
+}
+
+.mine_name_text{
+    width:54vw;
+    height:5vh;
+    padding-bottom:1vh;
+    font-size:3vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+}
+
+.mine_name_id{
+    width:54vw;
+    height:3vh;
+    padding-bottom:1vh;
+    font-size:2vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+}
+
+.mine_avatar{
+    position:absolute;
+    top:10vh;
+    left:5vw;
+    height:40vw;
+    width:40vw;
+    border-radius:20vw;
+    background-color:grey;
+    background-image:url("https://images.unsplash.com/photo-1533450718592-29d45635f0a9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=400&w=400");
+}
+
+
+/* bottom */
+.mine_bottom_box{
+    height:56vh;
+    width:100vw;
+    background-color:#d0cba9;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+}
+
+.mine_bottom_button{
+    height:3vh;
+    width:89vw;
+    margin-top:2vh;
+    padding:2.5vh 5vw 2.5vh 6vw;
+    background-color:#fefae0;
+}
+

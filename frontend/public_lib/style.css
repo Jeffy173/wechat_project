@@ -1,0 +1,77 @@
+/* all */
+*{
+    line-height:1;
+    margin:0px;
+}
+
+html,body,.body_box{
+    min-width:100vw;
+    min-height:100vh;
+}
+
+.body_box{
+    height:auto;
+    height:max-content;
+    background-color:#fefae0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+}
+
+.content_box{
+    min-width:100vw;
+    min-height:100vh;
+    height:auto;
+}
+
+/* button */
+.main_buttons_box{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:10%;
+    z-index:1000;
+}
+
+.main_buttons_big_box{
+    width:100vw;
+    height:calc(10vh - 2px);
+    background-color:#99b080;
+    display:flex;
+    flex-direction:row;
+    border-top:1px solid black;
+    border-bottom:1px solid black;
+}
+
+.main_buttons_small_box{
+    width:calc((100vw - 5px) / 6);
+    height:calc(10vh - 2px);
+    color:#023f23;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.main_buttons_split{
+    height:calc(10vh - 2px);
+    width:1px;
+    background-color:black;
+}
+
+.main_buttons_icon{
+    width:min(calc((100vw - 5px) / 6),calc((10vh - 2px) * 0.7));
+    height:min(calc((100vw - 5px) / 6),calc((10vh - 2px) * 0.7));
+}
+
+.main_buttons_text{
+    width:calc((100vw - 5px) / 6);
+    height:min(calc((10vh - 2px) * 0.3),calc((100vw - 5px) / 12));
+    font-size:min(calc((10vh - 2px) * 0.3),calc((100vw - 5px) / 12));
+}
+
+.main_buttons_now_page{
+    background-color:#699c69;
+}
